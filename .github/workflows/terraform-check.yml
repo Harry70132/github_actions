@@ -1,0 +1,27 @@
+name: Terraform Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Init (no backend)
+        run: terraform init -backend=false
+
+      - name: Format Check
+        run: terraform fmt -check
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan (optional)
+        run: terraform plan -lock=false
